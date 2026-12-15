@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WealthOS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="api-base.js"></script>
+</head>
+<body>
+
+<!-- LOGIN / ACCOUNTS -->
+<div class="login-screen" id="loginScreen">
+    <div class="login-card">
+        <div class="logo"><div class="logo-icon">W</div><div><h2>WealthOS</h2><span>Wealth Optimization System</span></div></div>
+
+        <div id="accountChooser" hidden>
+            <p class="sub">Choose an account to continue. You'll be asked for its passcode.</p>
+            <div id="accountList"></div>
+            <button type="button" class="btn-ghost wide" id="useAnother">Sign in with another account</button>
+            <button type="button" class="link-btn" id="chooserCreate">＋ Create a new account</button>
+            <button type="button" class="link-btn" id="chooserCancel" hidden>Cancel</button>
+        </div>
+
+        <form id="loginForm" autocomplete="on" hidden>
+            <div class="tabs">
+                <button type="button" data-mode="signin" class="active">Sign in</button>
+                <button type="button" data-mode="create">Create account</button>
+            </div>
+            <p class="sub" id="loginHint"></p>
+            <label class="field"><span>Username</span><input name="username" autocomplete="username" required minlength="3" maxlength="24"></label>
+            <label class="field"><span>Passcode (min 4 characters)</span><input name="pin" type="password" autocomplete="current-password" required minlength="4"></label>
+            <label class="field" id="confirmField" hidden><span>Confirm passcode</span><input name="pin2" type="password" autocomplete="new-password"></label>
+            <p class="form-error" id="loginError"></p>
+            <button class="btn-primary" id="loginSubmit" type="submit">Sign in</button>
+            <button type="button" class="link-btn" id="backToChooser" hidden>← Choose a different account</button>
+        </form>
+    </div>
+</div>
+
+<aside class="sidebar">
+    <div class="logo"><div class="logo-icon">W</div><div><h2>WealthOS</h2><span>Wealth Optimization System</span></div></div>
+
+    <nav class="navigation">
+        <p class="nav-title">MAIN MENU</p>
+        <a href="#" class="nav-item active"><span>▦</span> Dashboard</a>
+        <a href="#" class="nav-item"><span>◈</span> My Wealth</a>
+        <a href="#" class="nav-item"><span>◎</span> Goals</a>
+        <a href="#" class="nav-item"><span>↗</span> Investments</a>
+        <a href="#" class="nav-item"><span>▥</span> Analytics</a>
+
+        <p class="nav-title second-title">TOOLS</p>
+        <a href="#" class="nav-item"><span>✦</span> AI Assistant</a>
+        <a href="#" class="nav-item"><span>⇄</span> Transactions</a>
+        <a href="#" class="nav-item"><span>⚙</span> Settings</a>
+    </nav>
+
+    <div class="ai-mini-card">
+        <div class="ai-mini-icon">✦</div>
+        <div><strong>AI Advisor</strong><p>Ask about your savings, spending, investments and goals.</p></div>
+    </div>
+
+    <div class="user-profile">
+        <div class="avatar">A</div>
+        <div class="user-info"><strong>My Account</strong><span>Personal plan</span></div>
+        <div class="more">⋯</div>
+    </div>
+</aside>
+
+<main class="main-content">
+    <header class="topbar">
+        <div>
+            <p class="welcome-small">Good morning 👋</p>
+            <h1>Your Wealth Overview</h1>
+        </div>
+        <div class="topbar-actions">
+            <button class="icon-button" aria-label="Notifications">🔔</button>
+            <button class="profile-button"><div class="avatar small">A</div><span>Account ▾</span></button>
+        </div>
+    </header>
+
+    <section class="overview-grid">
+        <div class="wealth-card main-wealth">
+            <div class="card-header"><span class="card-label">NET WORTH</span><div class="wealth-icon">₹</div></div>
+            <h2>₹0</h2>
+            <div class="growth"><span>↗ 0%</span><p>vs last month</p></div>
+            <div class="mini-chart"><div class="chart-line"></div></div>
+        </div>
+
+        <div class="wealth-card">
+            <div class="small-card-top"><span class="card-label">TOTAL SAVINGS</span><div class="small-icon">🏦</div></div>
+            <h3>₹0</h3>
+            <div class="progress-container"><div class="progress"><div class="progress-fill"></div></div><span>0%</span></div>
+            <p class="card-description">of annual savings target</p>
+        </div>
+
+        <div class="wealth-card">
+            <div class="small-card-top"><span class="card-label">INVESTMENTS</span><div class="small-icon">📈</div></div>
+            <h3>₹0</h3>
+            <div class="growth"><span>Invested</span><p>across 4 asset classes</p></div>
+        </div>
+
+        <div class="wealth-card">
+            <div class="small-card-top"><span class="card-label">MONTHLY CASHFLOW</span><div class="small-icon">⇄</div></div>
+            <h3>₹0</h3>
+            <div class="growth">↗ Healthy</div>
+            <p class="card-description">income minus spending</p>
+        </div>
+    </section>
+
+    <section class="content-grid">
+        <div class="left-column">
+            <div class="panel">
+                <div class="panel-header">
+                    <div><span class="section-label">GOALS</span><h2>Financial Goals</h2></div>
+                    <button class="outline-button">+ Add Goal</button>
+                </div>
+                <div class="goals-grid"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div><span class="section-label">PORTFOLIO</span><h2>Asset Allocation</h2></div>
+                    <button class="text-button">Details →</button>
+                </div>
+                <div class="portfolio">
+                    <div class="donut-container">
+                        <div class="donut"><div class="donut-center"><strong>₹0</strong><span>Invested</span></div></div>
+                    </div>
+                    <div class="allocation-list">
+                        <div class="allocation-item"><div class="allocation-name"><span class="dot equity"></span>Equity</div><strong>0%</strong></div>
+                        <div class="allocation-item"><div class="allocation-name"><span class="dot mutual"></span>Mutual Funds</div><strong>0%</strong></div>
+                        <div class="allocation-item"><div class="allocation-name"><span class="dot debt"></span>Debt</div><strong>0%</strong></div>
+                        <div class="allocation-item"><div class="allocation-name"><span class="dot gold"></span>Gold</div><strong>0%</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel transactions-panel">
+                <div class="panel-header">
+                    <div><span class="section-label">ACTIVITY</span><h2>Recent Transactions</h2></div>
+                    <button class="text-button">View All →</button>
+                </div>
+                <div class="transactions"></div>
+            </div>
+        </div>
+
+        <div class="right-column">
+            <div class="ai-panel">
+                <div class="ai-header">
+                    <div class="ai-title"><div class="ai-icon">✦</div><div><h2>AI Advisor</h2><span>Your personal wealth assistant</span></div></div>
+                    <div class="ai-status"><span></span>Online</div>
+                </div>
+                <div class="ai-introduction">
+                    <div class="robot-icon">✦</div>
+                    <div><strong>Hi, I'm your advisor</strong><p>I can see your balances, spending and goals. Ask me anything about them.</p></div>
+                </div>
+                <div class="chat-area">
+                    <p class="suggestion-title">Try asking</p>
+                    <div class="suggestions">
+                        <button>How can I save more?</button>
+                        <button>Analyze my spending</button>
+                        <button>How is my portfolio?</button>
+                        <button>Plan for my home goal</button>
+                    </div>
+                </div>
+                <div class="ai-input-area">
+                    <div class="ai-input"><input type="text" placeholder="Ask about your money…" maxlength="500"><button class="send-button" aria-label="Send">➤</button></div>
+                    <p class="ai-note">General guidance only, not personalised financial advice.</p>
+                </div>
+            </div>
+
+            <div class="insight-card">
+                <div class="insight-icon">💡</div>
+                <div><span>AI INSIGHT</span><h3>You may be able to save more</h3><p>Small cuts to discretionary spending add up over a year.</p><button>Ask AI why →</button></div>
+            </div>
+        </div>
+    </section>
+
+    <footer><span>© WealthOS</span><span>Your data is stored securely on your own server.</span></footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
